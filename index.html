@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jônatas Rocha — Portfólio de Projetos e Aplicações</title>
+  <meta name="description" content="Portfólio de aplicações web, PWAs, ferramentas desktop e projetos editoriais criados por Jônatas Rocha." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #09090f;
+      --surface: #12121d;
+      --surface-2: #191928;
+      --border: #27273c;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #6366f1;
+      --accent-2: #ec4899;
+      --grad: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 85% 8%, rgba(99, 102, 241, 0.16), transparent 40%),
+        radial-gradient(circle at 10% 35%, rgba(236, 72, 153, 0.12), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(9, 9, 15, 0.8);
+      border-bottom: 1px solid rgba(39, 39, 60, 0.7);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.04rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--grad);
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.7);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--grad);
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(99, 102, 241, 0.25);
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover { border-color: #434366; }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 40px;
+      max-width: 760px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      color: #a5b4fc;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+
+    .gradient-text {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 28px 0 32px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover { color: var(--text); border-color: #424264; }
+    .filter-btn.active {
+      background: var(--grad);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+      padding-bottom: 72px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(168, 85, 247, 0.5);
+    }
+
+    .card.hidden { display: none; }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      color: #a5b4fc;
+      display: grid;
+      place-items: center;
+    }
+
+    .cat-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .tech-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .tech {
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(39, 39, 60, 0.7);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        Jônatas Rocha
+      </a>
+      <a class="btn btn-secondary" href="https://github.com/jonatas07rocha" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        GitHub
+      </a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <span class="pill">Portfólio • Ferramentas, PWAs & Editorial</span>
+      <h1>Aplicações práticas construídas para <span class="gradient-text">uso real</span>.</h1>
+      <p>
+        Coleção de aplicativos web offline-first, utilitários desktop, automações e projetos editoriais desenvolvidos por Jônatas Rocha.
+      </p>
+    </section>
+
+    <div class="filter-bar" role="tablist" aria-label="Filtrar projetos por categoria">
+      <button class="filter-btn active" data-filter="all" type="button">Todos (9)</button>
+      <button class="filter-btn" data-filter="produtividade" type="button">Produtividade</button>
+      <button class="filter-btn" data-filter="musica-jogos" type="button">Música & Jogos</button>
+      <button class="filter-btn" data-filter="editorial" type="button">Editorial & Automação</button>
+    </div>
+
+    <section class="grid" id="projectsGrid">
+      <!-- Foco Hero -->
+      <article class="card" data-category="produtividade">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <span class="cat-tag">Produtividade</span>
+          </div>
+          <h2>Foco Hero</h2>
+          <p>PWA offline-first de produtividade gamificada com Pomodoro, Modo Adaptativo e mixer de paisagens sonoras via Web Audio API.</p>
+          <div class="tech-row">
+            <span class="tech">PWA</span>
+            <span class="tech">Web Audio API</span>
+            <span class="tech">IndexedDB</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://focohero.vercel.app" target="_blank" rel="noopener">Abrir App</a>
+          <a class="btn btn-secondary" href="https://download-focohero.vercel.app" target="_blank" rel="noopener">Landing</a>
+          <a class="btn btn-secondary" href="https://github.com/jonatas07rocha/foco-hero" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+
+      <!-- Story Splitter -->
+      <article class="card" data-category="produtividade">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg>
+            </div>
+            <span class="cat-tag">Produtividade</span>
+          </div>
+          <h2>Story Splitter</h2>
+          <p>Aplicação desktop autônoma (arrastar e soltar) para cortar vídeos em partes de 1 minuto prontas para Stories do Instagram.</p>
+          <div class="tech-row">
+            <span class="tech">Python</span>
+            <span class="tech">PyQt6</span>
+            <span class="tech">FFmpeg</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://stories-splitter.vercel.app" target="_blank" rel="noopener">Landing Page</a>
+          <a class="btn btn-secondary" href="https://github.com/jonatas07rocha/story-splitter" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+
+      <!-- Pomodoro Blur -->
+      <article class="card" data-category="produtividade">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="14" x="3" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+            </div>
+            <span class="cat-tag">Produtividade</span>
+          </div>
+          <h2>Pomodoro Blur</h2>
+          <p>Aplicação desktop zen que aplica desfoque na tela durante as pausas do Pomodoro para incentivar descanso visual real.</p>
+          <div class="tech-row">
+            <span class="tech">Python</span>
+            <span class="tech">Desktop</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://pomodoro-blur.vercel.app" target="_blank" rel="noopener">Ver Página</a>
+          <a class="btn btn-secondary" href="https://github.com/jonatas07rocha/pomodoro-blur-win" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+
+      <!-- Metrônomo Pro -->
+      <article class="card" data-category="musica-jogos">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </div>
+            <span class="cat-tag">Música & Jogos</span>
+          </div>
+          <h2>Metrônomo Pro</h2>
+          <p>Metrônomo digital profissional (40–240 BPM, compasso até 12/4) com áudio sincronizado via Tone.js e suporte offline PWA.</p>
+          <div class="tech-row">
+            <span class="tech">Tone.js</span>
+            <span class="tech">PWA</span>
+            <span class="tech">Tailwind</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://metronomodigital.vercel.app" target="_blank" rel="noopener">Abrir App</a>
+          <a class="btn btn-secondary" href="https://metronomo-landing.vercel.app" target="_blank" rel="noopener">Landing</a>
+          <a class="btn btn-secondary" href="https://github.com/jonatas07rocha/metronomo" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+
+      <!-- UNO Flip! Scorer -->
+      <article class="card" data-category="musica-jogos">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            </div>
+            <span class="cat-tag">Música & Jogos</span>
+          </div>
+          <h2>UNO Flip! Scorer</h2>
+          <p>Marcador oficial de pontos para UNO Flip! com calculadora de cartas de ação, placar em tela cheia, som e confetes.</p>
+          <div class="tech-row">
+            <span class="tech">PWA</span>
+            <span class="tech">Tailwind</span>
+            <span class="tech">Web Audio</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://uno-flip-scorer.vercel.app" target="_blank" rel="noopener">Abrir App</a>
+          <a class="btn btn-secondary" href="https://jonatas07rocha.github.io/uno-flip-scorer/" target="_blank" rel="noopener">Landing</a>
+          <a class="btn btn-secondary" href="https://github.com/jonatas07rocha/uno-flip-scorer" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+
+      <!-- Monitor PCI -->
+      <article class="card" data-category="editorial">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            </div>
+            <span class="cat-tag">Editorial & Automação</span>
+          </div>
+          <h2>Monitor PCI — Psicologia</h2>
+          <p>Robô automatizado com Bun.sh e GitHub Actions que monitora editais de Psicólogo (SP e Nacional) e alerta no Telegram.</p>
+          <div class="tech-row">
+            <span class="tech">Bun.sh</span>
+            <span class="tech">GitHub Actions</span>
+            <span class="tech">Telegram Bot</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://monitor-pci-landing.vercel.app" target="_blank" rel="noopener">Landing Page</a>
+        </div>
+      </article>
+
+      <!-- Arquitetura de Estudos -->
+      <article class="card" data-category="editorial">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </div>
+            <span class="cat-tag">Editorial & Automação</span>
+          </div>
+          <h2>Arquitetura de Estudos de Idiomas</h2>
+          <p>Manual prático baseado em ciência cognitiva e prática deliberada para quem entende um idioma mas trava na hora de falar.</p>
+          <div class="tech-row">
+            <span class="tech">Editorial</span>
+            <span class="tech">Simulador</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://arquiteturadeestudo.vercel.app" target="_blank" rel="noopener">Acessar Site</a>
+        </div>
+      </article>
+
+      <!-- Ebook Ouvir -->
+      <article class="card" data-category="editorial">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            </div>
+            <span class="cat-tag">Editorial & Automação</span>
+          </div>
+          <h2>Você Tem Certeza que Sabe Ouvir?</h2>
+          <p>Landing page dedicada à apresentação e divulgação do e-book sobre escuta ativa e comunicação consciente.</p>
+          <div class="tech-row">
+            <span class="tech">HTML/CSS</span>
+            <span class="tech">Editorial</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://jonatas07rocha.github.io/landing-page-ebook-ouvir/" target="_blank" rel="noopener">Ver Página</a>
+          <a class="btn btn-secondary" href="https://github.com/jonatas07rocha/landing-page-ebook-ouvir" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+
+      <!-- A Mensagem -->
+      <article class="card" data-category="editorial">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <span class="cat-tag">Editorial & Automação</span>
+          </div>
+          <h2>A Mensagem</h2>
+          <p>Página web interativa e minimalista publicada no GitHub Pages.</p>
+          <div class="tech-row">
+            <span class="tech">Web</span>
+            <span class="tech">GitHub Pages</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://jonatas07rocha.github.io/a-mensagem/" target="_blank" rel="noopener">Ver Página</a>
+          <a class="btn btn-secondary" href="https://github.com/jonatas07rocha/a-mensagem" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>Jônatas Rocha • Portfólio</span>
+      <a href="https://github.com/jonatas07rocha" target="_blank" rel="noopener">github.com/jonatas07rocha</a>
+    </div>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll(".card");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+
+        cards.forEach((card) => {
+          const match = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("hidden", !match);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
