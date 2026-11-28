@@ -520,8 +520,16 @@
   </footer>
 
   <script>
+    const grid = document.getElementById("projectsGrid");
     const buttons = document.querySelectorAll(".filter-btn");
-    const cards = document.querySelectorAll(".card");
+    const cards = Array.from(grid.querySelectorAll(".card")).sort((a, b) =>
+      a.querySelector("h2").textContent.trim().localeCompare(
+        b.querySelector("h2").textContent.trim(),
+        "pt-BR",
+        { sensitivity: "base" }
+      )
+    );
+    cards.forEach((card) => grid.appendChild(card));
 
     buttons.forEach((btn) => {
       btn.addEventListener("click", () => {
